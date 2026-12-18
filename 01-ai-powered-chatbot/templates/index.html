@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova AI Customer Support Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1>TechNova Support Assistant</h1>
+          <p>NLP Chatbot powered by NLTK, Transformers &amp; SQLite</p>
+        </div>
+      </div>
+      <nav class="nav-actions">
+        <button id="new-session-btn" class="btn btn-secondary" type="button">New Session</button>
+        <a href="/logs" class="btn btn-primary">Interaction Logs</a>
+      </nav>
+    </header>
+
+    <main class="chat-card">
+      <div class="session-bar">
+        <span>Session ID: <strong id="session-id-label"></strong></span>
+        <span class="status-pill">Online • Contextual Memory Active</span>
+      </div>
+
+      <div id="chat-messages" class="chat-messages" aria-live="polite">
+        <div class="message bot">
+          <div class="bubble">
+            Hello! I'm the TechNova Support Assistant. Ask me about orders, shipping,
+            returns, refunds, billing, passwords, or product warranty.
+          </div>
+          <div class="meta">intent: greeting • engine: system</div>
+        </div>
+      </div>
+
+      <div class="quick-prompts">
+        <button class="chip" type="button" data-prompt="Where is my order?">Where is my order?</button>
+        <button class="chip" type="button" data-prompt="What is your return policy?">Return policy</button>
+        <button class="chip" type="button" data-prompt="How long does shipping take?">Shipping time</button>
+        <button class="chip" type="button" data-prompt="How do I reset my password?">Reset password</button>
+        <button class="chip" type="button" data-prompt="Tell me about product warranty">Product warranty</button>
+      </div>
+
+      <form id="chat-form" class="chat-input-bar">
+        <input
+          id="user-input"
+          type="text"
+          placeholder="Type your support question here (e.g. 'What is your return policy?')..."
+          autocomplete="off"
+          required
+        />
+        <button id="send-btn" class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
